@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 export default function CipherInput({
   inputText,
   mode,
@@ -9,26 +7,8 @@ export default function CipherInput({
   onTranslate,
   showTranslateButton,
 }) {
-  const [ripple, setRipple] = useState(null)
-
   const getPlaceholder = () => {
     return mode === 'encrypt' ? 'Type here to encrypt text' : 'Type here to decrypt text'
-  }
-
-  const handleRipple = (e, callback) => {
-    const button = e.currentTarget
-    const rect = button.getBoundingClientRect()
-    const size = Math.max(rect.width, rect.height)
-    const x = e.clientX - rect.left - size / 2
-    const y = e.clientY - rect.top - size / 2
-
-    setRipple({ x, y, size })
-
-    setTimeout(() => {
-      setRipple(null)
-    }, 600)
-
-    callback && callback()
   }
 
   return (
@@ -47,22 +27,10 @@ export default function CipherInput({
           type="button"
           id="clear"
           className="remove tooltip fade"
-          style={{ position: 'relative', overflow: 'visible' }}
-          onClick={(e) => handleRipple(e, onClear)}
+          onClick={onClear}
           data-title="Clear source text"
         >
           <i className="fa-solid fa-trash"></i>
-          {ripple && (
-            <span
-              className="ripple"
-              style={{
-                width: `${ripple.size}px`,
-                height: `${ripple.size}px`,
-                left: `${ripple.x}px`,
-                top: `${ripple.y}px`,
-              }}
-            />
-          )}
         </button>
       )}
 
@@ -71,21 +39,9 @@ export default function CipherInput({
           type="button"
           id="paste"
           className="options pasteText"
-          style={{ position: 'relative', overflow: 'visible' }}
-          onClick={(e) => handleRipple(e, onPaste)}
+          onClick={onPaste}
         >
           <i className="fa-regular fa-paste"></i> Paste Text
-          {ripple && (
-            <span
-              className="ripple"
-              style={{
-                width: `${ripple.size}px`,
-                height: `${ripple.size}px`,
-                left: `${ripple.x}px`,
-                top: `${ripple.y}px`,
-              }}
-            />
-          )}
         </button>
       )}
 
@@ -94,21 +50,9 @@ export default function CipherInput({
           type="submit"
           className="translate options"
           id="translatebtn"
-          style={{ position: 'relative', overflow: 'visible' }}
-          onClick={(e) => handleRipple(e, onTranslate)}
+          onClick={onTranslate}
         >
           ➡
-          {ripple && (
-            <span
-              className="ripple"
-              style={{
-                width: `${ripple.size}px`,
-                height: `${ripple.size}px`,
-                left: `${ripple.x}px`,
-                top: `${ripple.y}px`,
-              }}
-            />
-          )}
         </button>
       )}
     </div>
